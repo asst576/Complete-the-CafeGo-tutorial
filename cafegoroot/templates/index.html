@@ -1,0 +1,13 @@
+<h1>CafeGo</h1>
+<p>Welcome, {{ .Username }}!</p>
+
+<ul>
+    {{ range $p := .Products }}
+        <li><a href="/product/{{ $p.Id }}">{{ $p.Name }}</a> - PHP {{ $p.Price }}</li>
+    {{ end }}
+</ul>
+
+{{ if .Username }}
+    <a href="/cart/">View my cart</a>
+{{ end }}
+<a href="/login">Login</a>
